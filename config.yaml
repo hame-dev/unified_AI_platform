@@ -1,0 +1,96 @@
+# ── Unified AI Interface Configuration ──
+# When a platform changes its UI, update selectors HERE — no Python edits needed.
+
+models:
+  chatgpt:
+    display_name: "ChatGPT"
+    new_chat_url: "https://chatgpt.com"
+    state_file: "sessions/chatgpt_state.json"
+    selectors:
+      input: '#prompt-textarea'
+      send_button: 'button[data-testid="send-button"]'
+      response_container: 'div[data-message-author-role="assistant"]'
+      streaming_indicator: 'button[data-testid="stop-button"]'
+      dismiss_selectors:
+        - 'button[aria-label="Close"]'
+        - '[data-testid="dismiss-button"]'
+        - 'button:has-text("Stay logged out")'
+        - 'button:has-text("Maybe later")'
+        - 'button:has-text("No thanks")'
+    send_method: "click"
+    timeouts:
+      navigation_ms: 30000
+      response_start_ms: 60000
+      streaming_poll_interval_s: 1.0
+      streaming_stable_threshold_s: 3.0
+      max_wait_s: 120.0
+
+  claude:
+    display_name: "Claude"
+    new_chat_url: "https://claude.ai/new"
+    state_file: "sessions/claude_state.json"
+    selectors:
+      input: 'div[contenteditable="true"].ProseMirror'
+      send_button: 'button[aria-label="Send Message"]'
+      response_container: '[class*="font-claude-message"], div[data-is-streaming]'
+      streaming_indicator: 'div[data-is-streaming="true"]'
+      dismiss_selectors:
+        - 'button[aria-label="Close"]'
+        - 'button:has-text("Dismiss")'
+        - 'button:has-text("Got it")'
+        - 'button:has-text("Continue")'
+    send_method: "enter"  # Claude submits on Enter
+    timeouts:
+      navigation_ms: 30000
+      response_start_ms: 60000
+      streaming_poll_interval_s: 1.0
+      streaming_stable_threshold_s: 3.0
+      max_wait_s: 120.0
+
+  gemini:
+    display_name: "Gemini"
+    new_chat_url: "https://gemini.google.com/app"
+    state_file: "sessions/gemini_state.json"
+    selectors:
+      input: 'div[contenteditable="true"].ql-editor, .ql-editor[contenteditable="true"]'
+      send_button: 'button[aria-label="Send message"]'
+      response_container: 'message-content, model-response'
+      streaming_indicator: 'mat-progress-bar'
+      dismiss_selectors:
+        - 'button[aria-label="Close"]'
+        - 'button:has-text("Got it")'
+        - 'button:has-text("No thanks")'
+        - 'button:has-text("Dismiss")'
+    send_method: "enter"
+    timeouts:
+      navigation_ms: 30000
+      response_start_ms: 60000
+      streaming_poll_interval_s: 1.0
+      streaming_stable_threshold_s: 3.0
+      max_wait_s: 120.0
+
+retry:
+  max_attempts: 3
+  base_delay_s: 2.0
+  backoff_multiplier: 2.0
+
+database:
+  path: "chat_history.db"
+
+browser:
+  # G9: Toggle via Streamlit sidebar; this is the default
+  headless: true
+  persistent_contexts: true
+  viewport:
+    width: 1280
+    height: 900
+  # G1: Where to save failure screenshots
+  screenshot_dir: "screenshots"
+  # G3: Stealth arguments to avoid headless detection
+  stealth_args:
+    - "--disable-blink-features=AutomationControlled"
+    - "--no-first-run"
+    - "--no-default-browser-check"
+    - "--disable-infobars"
+    - "--disable-extensions"
+    - "--disable-popup-blocking"

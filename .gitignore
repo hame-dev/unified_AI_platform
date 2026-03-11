@@ -1,0 +1,43 @@
+# Session cookies contain auth tokens — NEVER commit these
+sessions/
+*.json
+
+# Database
+chat_history.db
+chat_history.db-wal
+chat_history.db-shm
+
+# Debug screenshots
+screenshots/
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local artifacts
+.DS_Store
+*.log
+playwright-report/
+test-results/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Browser persistent profiles (sensitive)
+chrome_profiles/
+chrome_profile/
+
+# Optional extra safety
+*.har
+storage_state*.json
+cookies*.json
+
+# Cursor: keep shared rules, ignore local state
+.cursor/*
+!.cursor/rules/
+!.cursor/rules/**
