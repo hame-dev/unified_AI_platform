@@ -4,6 +4,11 @@ Send one prompt to ChatGPT, Claude, and Gemini simultaneously. See all three
 responses side by side. Multi-turn conversations work — follow-ups like
 "explain that more simply" carry context because browser tabs stay open.
 
+## Notice
+
+- This project was created for testing and experimentation purposes.
+- Licensed under the MIT License (free to use, modify, and distribute).
+
 ## Quick Start
 
 ```bash
