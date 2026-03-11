@@ -9,6 +9,16 @@ responses side by side. Multi-turn conversations work — follow-ups like
 - This project was created for testing and experimentation purposes.
 - Licensed under the MIT License (free to use, modify, and distribute).
 
+## Screenshots
+
+### Main Interface
+
+![Unified AI Interface - Screenshot 1](images/image1.png)
+
+### Conversation View
+
+![Unified AI Interface - Screenshot 2](images/image2.png)
+
 ## Quick Start
 
 ```bash
